@@ -1,0 +1,9 @@
+{
+  "name": "dubai-bilingual-seo-landing",
+  "version": "1.0.0",
+  "description": "Static English/Arabic (RTL) landing-page generator for a UAE tourism business, with hreflang, JSON-LD, sitemap, robots and a self-check against the UAE SEO audit rules.",
+  "type": "module",
+  "scripts": { "build": "node src/build.mjs", "test": "node --test test/site.test.js", "serve": "npx serve dist" },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

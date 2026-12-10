@@ -1,0 +1,35 @@
+{
+  "brand": "Sample Dubai Tours",
+  "note": "Demo brand. All names, phone numbers and prices are placeholders.",
+  "origin": "https://example.github.io/dubai-bilingual-seo-landing",
+  "phone": "+971500000000",
+  "whatsapp": "971500000000",
+  "address": { "locality": "Dubai", "region": "Dubai", "country": "AE" },
+  "tours": [
+    { "id": "desert-safari", "price": 150, "hours": 6, "en": { "name": "Desert Safari with BBQ Dinner", "text": "Dune bashing, camel ride and a barbecue dinner under the stars, with hotel pickup across Dubai." }, "ar": { "name": "سفاري الصحراء مع عشاء شواء", "text": "تجربة التطعيس على الكثبان وركوب الجمال وعشاء شواء تحت النجوم مع توصيل من الفندق في أنحاء دبي." } },
+    { "id": "dhow-cruise", "price": 120, "hours": 2, "en": { "name": "Dubai Marina Dhow Cruise", "text": "Two-hour dinner cruise past the Marina skyline on a traditional wooden dhow." }, "ar": { "name": "رحلة بحرية بالداو في دبي مارينا", "text": "رحلة عشاء لمدة ساعتين على متن مركب خشبي تقليدي بمحاذاة أفق مرسى دبي." } },
+    { "id": "abu-dhabi-day-trip", "price": 260, "hours": 10, "en": { "name": "Abu Dhabi Day Trip from Dubai", "text": "Sheikh Zayed Grand Mosque, Louvre Abu Dhabi and the Corniche in one comfortable day." }, "ar": { "name": "رحلة يوم إلى أبوظبي من دبي", "text": "جامع الشيخ زايد الكبير ولوفر أبوظبي والكورنيش في يوم واحد مريح." } }
+  ],
+  "faq": [
+    { "en": { "q": "Do you offer free hotel pickup in Dubai?", "a": "Yes. Pickup from hotels and residences in Dubai is included in every tour listed." }, "ar": { "q": "هل يتوفر توصيل مجاني من الفندق في دبي؟", "a": "نعم، التوصيل من الفنادق والمساكن في دبي مشمول في جميع الرحلات المعروضة." } },
+    { "en": { "q": "Can I book in Arabic?", "a": "Yes. Our team answers in English and Arabic on WhatsApp and by phone." }, "ar": { "q": "هل يمكنني الحجز باللغة العربية؟", "a": "نعم، فريقنا يرد بالعربية والإنجليزية عبر واتساب والهاتف." } }
+  ],
+  "en": {
+    "lang": "en", "dir": "ltr",
+    "title": "Dubai Tours & Desert Safari | Sample Dubai Tours",
+    "description": "Book desert safari, Marina dhow cruise and Abu Dhabi day trips from Dubai. Free hotel pickup, English and Arabic support. Reserve on WhatsApp.",
+    "h1": "Dubai tours and day trips with free hotel pickup",
+    "lead": "Desert safari, dhow cruises and Abu Dhabi day trips, booked in minutes on WhatsApp.",
+    "toursHeading": "Popular tours from Dubai", "faqHeading": "Questions before you book",
+    "cta": "Book on WhatsApp", "from": "From AED", "hours": "hours", "switch": "العربية", "alt": "Illustration of"
+  },
+  "ar": {
+    "lang": "ar", "dir": "rtl",
+    "title": "رحلات دبي وسفاري الصحراء ورحلات أبوظبي | Sample Dubai Tours",
+    "description": "احجز سفاري الصحراء ورحلة الداو في دبي مارينا ورحلات يوم إلى أبوظبي من دبي. توصيل مجاني من الفندق ودعم بالعربية والإنجليزية. احجز عبر واتساب.",
+    "h1": "رحلات دبي واليوم الواحد مع توصيل مجاني من الفندق",
+    "lead": "سفاري الصحراء ورحلات الداو ورحلات أبوظبي، احجز خلال دقائق عبر واتساب.",
+    "toursHeading": "أشهر الرحلات من دبي", "faqHeading": "أسئلة قبل الحجز",
+    "cta": "احجز عبر واتساب", "from": "ابتداءً من", "hours": "ساعات", "switch": "English", "alt": "رسم توضيحي لـ"
+  }
+}

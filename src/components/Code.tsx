@@ -6,13 +6,14 @@ const KEYWORDS: Record<Snippet['lang'], string[]> = {
   csharp: ['public', 'private', 'async', 'await', 'var', 'new', 'return', 'if', 'else', 'throw', 'class', 'record', 'switch', 'static', 'readonly', 'null', 'true', 'false', 'int', 'string', 'decimal', 'bool', 'void', 'using', 'namespace', 'this'],
   sql: ['SELECT', 'FROM', 'WHERE', 'JOIN', 'LEFT', 'INNER', 'ON', 'AS', 'WITH', 'UNION', 'ALL', 'ORDER', 'BY', 'GROUP', 'IF', 'ELSE', 'BEGIN', 'END', 'TRY', 'CATCH', 'TRANSACTION', 'COMMIT', 'ROLLBACK', 'SAVE', 'DECLARE', 'INSERT', 'INTO', 'VALUES', 'UPDATE', 'SET', 'THROW', 'NOT', 'BETWEEN', 'AND', 'OR', 'IS', 'NULL', 'CREATE', 'ALTER', 'VIEW', 'CAST', 'CONCAT'],
   ts: ['const', 'let', 'function', 'return', 'if', 'else', 'export', 'import', 'from', 'new', 'async', 'await', 'true', 'false', 'null', 'type'],
-  js: ['const', 'let', 'function', 'return', 'if', 'else', 'export', 'import', 'from', 'new', 'async', 'await', 'true', 'false', 'null']
+  js: ['const', 'let', 'function', 'return', 'if', 'else', 'export', 'import', 'from', 'new', 'async', 'await', 'true', 'false', 'null'],
+  python: ['def', 'return', 'if', 'else', 'elif', 'for', 'in', 'not', 'and', 'or', 'import', 'from', 'class', 'True', 'False', 'None', 'with', 'as', 'lambda', 'yield', 'while']
 };
 
 function highlight(code: string, lang: Snippet['lang']) {
   const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const kw = KEYWORDS[lang];
-  const comment = lang === 'sql' ? String.raw`--[^\n]*|\/\*[\s\S]*?\*\/` : String.raw`\/\/[^\n]*|\/\*[\s\S]*?\*\/`;
+  const comment = lang === 'sql' ? String.raw`--[^\n]*|\/\*[\s\S]*?\*\/` : lang === 'python' ? String.raw`#[^\n]*` : String.raw`\/\/[^\n]*|\/\*[\s\S]*?\*\/`;
   const re = new RegExp(`(${comment})|('(?:[^'\\\\]|\\\\.)*'|"(?:[^"\\\\]|\\\\.)*"|\`(?:[^\`\\\\]|\\\\.)*\`)|(\\b\\d+(?:\\.\\d+)?\\b)|(\\b[A-Za-z_][A-Za-z0-9_]*\\b)`, 'g');
   let out = '', last = 0;
   for (const m of code.matchAll(re)) {

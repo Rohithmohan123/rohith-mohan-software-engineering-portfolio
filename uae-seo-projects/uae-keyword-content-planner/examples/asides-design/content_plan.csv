@@ -1,0 +1,11 @@
+﻿rank,topic,language,intent,page_type,emirates,keywords,priority,suggested_url,existing_page,example_keywords
+1,design interior,en,commercial,comparison or category page,"abu dhabi, dubai, uae",7,7.3,/design-interior/,not checked,interior design company in dubai | best interior designers in dubai | villa interior design dubai cost
+2,fit office out,en,transactional,service / product page,dubai,1,1.25,/fit-office-out/,not checked,office fit out dubai quote
+3,kitchen renovation,en,transactional,service / product page,dubai,1,1.25,/kitchen-renovation/,not checked,kitchen renovation dubai price
+4,المطابخ تصميم,ar,transactional,service / product page,dubai,1,1.25,/ar/المطابخ-تصميم/,not checked,أسعار تصميم المطابخ في دبي
+5,home renovation,en,commercial,comparison or category page,sharjah,1,1.0,/home-renovation/,not checked,home renovation companies in sharjah
+6,تصميم داخلي فلل,ar,commercial,comparison or category page,dubai,1,1.0,/ar/تصميم-داخلي-فلل/,not checked,تصميم داخلي فلل دبي
+7,ديكور,ar,commercial,comparison or category page,sharjah,1,1.0,/ar/ديكور/,not checked,شركة ديكور في الشارقة
+8,design majlis,en,commercial,comparison or category page,UAE-wide,1,0.8,/design-majlis/,not checked,luxury majlis design ideas
+9,apartment design interior small,en,informational,guide / blog article,uae,1,0.5,/apartment-design-interior-small/,not checked,interior design ideas for small apartments uae
+10,تصميم عربي مجلس,ar,informational,guide / blog article,UAE-wide,1,0.5,/ar/تصميم-عربي-مجلس/,not checked,أفكار تصميم مجلس عربي

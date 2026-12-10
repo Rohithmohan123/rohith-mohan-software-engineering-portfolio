@@ -17,6 +17,9 @@ A fast, static developer portfolio with a dark/light theme. A recruiter sees the
 | ASIDES.in – Interior Design Web Application | Client project | [Live](https://rohithmohan123.github.io/asides-interior-design-web-application/) · [Code](https://github.com/Rohithmohan123/asides-interior-design-web-application) |
 | Gomato Travel – Travel Booking Website | Client project | [Live](https://rohithmohan123.github.io/gomato-travel-booking-website/) · [Code](https://github.com/Rohithmohan123/gomato-travel-booking-website) |
 | Snapcart – Food & Grocery Website | Client project | [Live](https://rohithmohan123.github.io/snapcart-food-grocery-website/) · [Code](https://github.com/Rohithmohan123/snapcart-food-grocery-website) |
+| [UAE SEO Audit Toolkit](uae-seo-projects/uae-seo-audit-toolkit) (Node.js; audited my live Gomakto and Asides sites: 28/100 and 69/100) | Independent project | [Code](uae-seo-projects/uae-seo-audit-toolkit) |
+| [Dubai Bilingual SEO Landing](uae-seo-projects/dubai-bilingual-seo-landing) (English + Arabic RTL, hreflang, JSON-LD; 100/100 on the audit) | Independent project | [Code](uae-seo-projects/dubai-bilingual-seo-landing) |
+| [UAE Keyword & Content Planner](uae-seo-projects/uae-keyword-content-planner) (Python; Arabic/English clustering, emirate, intent, content gaps) | Independent project | [Code](uae-seo-projects/uae-keyword-content-planner) |
 
 ## Honesty notes
 

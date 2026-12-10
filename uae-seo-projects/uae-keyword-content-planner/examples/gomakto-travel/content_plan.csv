@@ -1,0 +1,21 @@
+﻿rank,topic,language,intent,page_type,emirates,keywords,priority,suggested_url,existing_page,example_keywords
+1,desert safari,en,transactional,service / product page,dubai,4,4.5,/desert-safari/,GAP,dubai desert safari booking | desert safari dubai price | best desert safari in dubai
+2,holiday,en,transactional,service / product page,"dubai, sharjah, uae",3,3.5,/holiday/,GAP,holiday packages from dubai | cheap holiday packages from sharjah | summer holiday packages from uae
+3,cruise dhow,en,transactional,service / product page,dubai,2,2.5,/cruise-dhow/,GAP,dubai marina dhow cruise tickets | dhow cruise dubai marina dinner price
+4,سفاري,ar,transactional,service / product page,dubai,2,2.5,/ar/سفاري/,GAP,أسعار سفاري دبي | حجز سفاري صحراء دبي
+5,umrah,en,transactional,service / product page,"sharjah, uae",2,2.25,/umrah/,GAP,umrah packages from uae | umrah package from sharjah price
+6,travel,en,commercial,comparison or category page,"abu dhabi, dubai",2,2.0,/travel/,GAP,best travel agency in dubai | travel agency in abu dhabi
+7,city tour,en,transactional,service / product page,abu dhabi,1,1.25,/city-tour/,GAP,abu dhabi city tour package
+8,hotel,en,transactional,service / product page,ras al khaimah,1,1.25,/hotel/,GAP,ras al khaimah hotel packages
+9,snorkeling tour,en,transactional,service / product page,fujairah,1,1.25,/snorkeling-tour/,GAP,fujairah snorkeling tour price
+10,zipline,en,transactional,service / product page,ras al khaimah,1,1.25,/zipline/,GAP,ras al khaimah zipline booking
+11,عمرة,ar,transactional,service / product page,sharjah,1,1.25,/ar/عمرة/,GAP,عروض عمرة من الشارقة
+12,tourist visa,en,informational,guide / blog article,"dubai, uae",2,1.12,/tourist-visa/,GAP,visa requirements for uae tourists | how to apply for dubai tourist visa
+13,appointment schengen visa,en,commercial,comparison or category page,dubai,1,1.0,/appointment-schengen-visa/,GAP,schengen visa appointment from dubai
+14,day trip,en,commercial,comparison or category page,abu dhabi,1,1.0,/day-trip/,GAP,abu dhabi day trip from dubai
+15,رحلة يوم,ar,commercial,comparison or category page,abu dhabi,1,1.0,/ar/رحلة-يوم/,GAP,رحلة يوم الى أبوظبي من دبي
+16,سياحة,ar,commercial,comparison or category page,dubai,1,1.0,/ar/سياحة/,GAP,أفضل شركة سياحة في دبي
+17,باقات سياحية,ar,commercial,comparison or category page,uae,1,0.8,/ar/باقات-سياحية/,GAP,باقات سياحية من الإمارات
+18,desert safari,en,informational,guide / blog article,UAE-wide,1,0.5,/desert-safari/,GAP,what to wear on a desert safari
+19,hour mosque sheikh visiting zayed,en,informational,guide / blog article,UAE-wide,1,0.5,/hour-mosque-sheikh-visiting-zayed/,GAP,sheikh zayed mosque visiting hours guide
+20,سياحية فيزا,ar,informational,guide / blog article,uae,1,0.5,/ar/سياحية-فيزا/,GAP,كيف استخرج فيزا سياحية للإمارات

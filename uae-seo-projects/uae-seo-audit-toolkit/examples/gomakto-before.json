@@ -1,0 +1,134 @@
+{
+  "url": "https://www.gomakto.com/",
+  "date": "2026-12-10",
+  "score": 28,
+  "grade": "F",
+  "checks": [
+    {
+      "id": "title",
+      "area": "On-page",
+      "weight": 12,
+      "status": "warn",
+      "message": "Title is only 7 characters (\"Gomakto\"). It wastes the strongest ranking signal on the page.",
+      "fix": "Rewrite as \"<service> in <emirate> | <brand>\" (30–60 characters).",
+      "uaeNote": "UAE searchers add the emirate or area (\"Dubai\", \"Abu Dhabi\", \"JLT\"); include it."
+    },
+    {
+      "id": "description",
+      "area": "On-page",
+      "weight": 10,
+      "status": "fail",
+      "message": "No meta description. Google will write its own snippet from random page text.",
+      "fix": "Write a 70–160 character description with a benefit and a call to action."
+    },
+    {
+      "id": "h1",
+      "area": "On-page",
+      "weight": 10,
+      "status": "fail",
+      "message": "No <h1>. Search engines and screen readers get no main topic.",
+      "fix": "Add exactly one <h1> stating what the page is about."
+    },
+    {
+      "id": "canonical",
+      "area": "Indexing",
+      "weight": 6,
+      "status": "fail",
+      "message": "No canonical link. www / non-www and tracking URLs can split ranking signals.",
+      "fix": "Add <link rel=\"canonical\" href=\"https://…\">."
+    },
+    {
+      "id": "viewport",
+      "area": "Mobile",
+      "weight": 4,
+      "status": "pass",
+      "message": "Viewport meta present.",
+      "fix": "Add <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">.",
+      "uaeNote": "Most UAE searches happen on mobile."
+    },
+    {
+      "id": "lang",
+      "area": "International",
+      "weight": 3,
+      "status": "pass",
+      "message": "Document language \"en\".",
+      "fix": "Set <html lang=\"en\"> (or \"ar\" with dir=\"rtl\")."
+    },
+    {
+      "id": "hreflang",
+      "area": "International",
+      "weight": 8,
+      "status": "fail",
+      "message": "No hreflang alternates. No Arabic version is signalled to search engines.",
+      "fix": "Publish an Arabic page (dir=\"rtl\") and link both with hreflang=\"en\" and hreflang=\"ar\" plus x-default.",
+      "uaeNote": "Arabic is an official UAE language; Arabic queries have far less competition for many services."
+    },
+    {
+      "id": "open-graph",
+      "area": "Social",
+      "weight": 6,
+      "status": "fail",
+      "message": "Open Graph incomplete (0/3). Shared links on WhatsApp, LinkedIn and Instagram look bare.",
+      "fix": "Add og:title, og:description and a 1200×630 og:image.",
+      "uaeNote": "WhatsApp is the main sharing channel in the UAE; link previews drive clicks."
+    },
+    {
+      "id": "structured-data",
+      "area": "Structured data",
+      "weight": 10,
+      "status": "fail",
+      "message": "No structured data. No eligibility for rich results or a clear business entity.",
+      "fix": "Add JSON-LD (LocalBusiness / TravelAgency / TouristTrip) with name, url, logo, address (addressCountry \"AE\"), telephone and sameAs.",
+      "uaeNote": "Include emirate in addressRegion and areaServed; it feeds local results."
+    },
+    {
+      "id": "image-alt",
+      "area": "Accessibility / Images",
+      "weight": 8,
+      "status": "warn",
+      "message": "43/50 images have alt text (86%).",
+      "fix": "Describe each meaningful image in the alt attribute; use alt=\"\" only for decoration.",
+      "uaeNote": "Image search and Google Lens bring local traffic for design, travel and food."
+    },
+    {
+      "id": "robots-txt",
+      "area": "Crawling",
+      "weight": 6,
+      "status": "fail",
+      "message": "robots.txt returns 404 (served the app shell instead).",
+      "fix": "Serve /robots.txt with Sitemap: line and block admin / auth routes."
+    },
+    {
+      "id": "sitemap",
+      "area": "Crawling",
+      "weight": 6,
+      "status": "fail",
+      "message": "sitemap.xml returns 404; new pages are discovered slowly.",
+      "fix": "Generate /sitemap.xml and submit it in Google Search Console."
+    },
+    {
+      "id": "indexable",
+      "area": "Indexing",
+      "weight": 5,
+      "status": "pass",
+      "message": "Page is indexable.",
+      "fix": "Remove noindex on pages that should rank."
+    },
+    {
+      "id": "link-text",
+      "area": "On-page",
+      "weight": 3,
+      "status": "pass",
+      "message": "No generic link text found.",
+      "fix": "Use descriptive anchor text such as \"Dubai desert safari packages\"."
+    },
+    {
+      "id": "content",
+      "area": "On-page",
+      "weight": 3,
+      "status": "pass",
+      "message": "4926 characters of visible text.",
+      "fix": "Add at least 300 characters of useful copy that answers the visitor's question."
+    }
+  ]
+}

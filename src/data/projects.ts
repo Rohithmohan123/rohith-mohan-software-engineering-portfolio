@@ -1,7 +1,7 @@
 // Project case studies. "Client" projects are websites developed at Elif Consultancy & Services.
 // "Independent" projects were created from scratch to practise and demonstrate skills.
 
-export type Snippet = { title: string; lang: 'csharp' | 'sql' | 'ts' | 'js'; file: string; code: string };
+export type Snippet = { title: string; lang: 'csharp' | 'sql' | 'ts' | 'js' | 'python'; file: string; code: string };
 export type Project = {
   slug: string;
   title: string;
@@ -340,6 +340,125 @@ LEFT JOIN dbo.Employees AS m ON m.EmployeeId   = e.ManagerId;`
     images: [{ src: '/images/sql/er-diagram.svg', alt: 'Entity relationship diagram of the HR database' }],
     repo: `${GH}/sql-server-hr-database-demo`,
     facts: [{ label: 'Tables', value: '7' }, { label: 'Views', value: '3' }, { label: 'Procedures', value: '8' }, { label: 'Test checks', value: '13' }]
+  },
+
+  {
+    slug: 'uae-seo-audit-toolkit',
+    title: 'UAE SEO Audit Toolkit',
+    kind: 'Independent project',
+    tagline: 'Command-line SEO audit for UAE business websites: bilingual English/Arabic readiness, structured data and crawl files, with a scored report and a fix-first list.',
+    origin: 'Independent project. I audited two UAE sites I built at Elif Consultancy & Services (Gomakto and Asides) on 10 Dec 2026, found real gaps, and turned the checklist into a repeatable tool.',
+    problem: 'Small UAE businesses often launch without a page title, description, heading, structured data, sitemap or Arabic version, and nobody can say how much that matters. I wanted a measurable score and a ranked list of fixes instead of opinions.',
+    approach: [
+      'Measured the two live sites in a real browser: head tags, headings, image alt text, JSON-LD, robots.txt and sitemap.xml.',
+      'Wrote 15 weighted checks (on-page, indexing, mobile, international, social, structured data, crawling). Each check returns the finding, the fix and a UAE-specific note, for example why Open Graph matters for WhatsApp sharing.',
+      'Built a zero-dependency parser, scoring engine, and HTML / Markdown / JSON reports; the CLI audits a live URL or a saved file.',
+      'Built a proposed fixed version of the Gomakto page and re-scored it to show the change in numbers.',
+      'Tests caught a real bug in my own CLI (a --url value was read as the page to fetch), which I fixed.'
+    ],
+    features: ['15 weighted checks and a 0-100 score with grade', 'English/Arabic readiness: hreflang pair, lang and dir', 'JSON-LD validation (LocalBusiness, TravelAgency, TouristTrip and similar)', 'robots.txt and sitemap.xml checks', '"Fix first" list ranked by impact', 'HTML, Markdown and JSON reports; --no-arabic option for English-only sites'],
+    architecture: ['parse.js: tolerant HTML reader', 'checks.js: weighted rules', 'audit.js: file or live URL runner', 'report.js: output formats', 'bin/cli.js: command line'],
+    stack: ['Node.js 22', 'JavaScript (ES modules)', 'node:test', 'JSON-LD / schema.org', 'hreflang'],
+    snippets: [
+      {
+        title: 'A check returns finding, fix and UAE context', lang: 'js', file: 'src/checks.js (condensed)',
+        code: `if (!t) add('title', 'On-page', 12, 'fail', 'No <title> tag.', 'Add a unique title: primary keyword + location + brand.');
+else if (t.length < 30)
+  add('title', 'On-page', 12, 'warn',
+    'Title is only ' + t.length + ' characters ("' + t + '"). It wastes the strongest ranking signal on the page.',
+    'Rewrite as "<service> in <emirate> | <brand>" (30-60 characters).',
+    'UAE searchers add the emirate or area ("Dubai", "Abu Dhabi", "JLT"); include it.');
+
+export function score(checks) {
+  const total = checks.reduce((s, x) => s + x.weight, 0);
+  const got = checks.reduce((s, x) => s + (x.status === 'pass' ? x.weight : x.status === 'warn' ? x.weight / 2 : 0), 0);
+  return Math.round((got / total) * 100);
+}`
+      }
+    ],
+    testing: ['6 automated tests with node:test: parser, the Gomakto baseline, the Asides baseline, the fixed page, noindex and invalid JSON-LD, and the English-only option', 'Fixtures are reconstructed from the values measured on 10 Dec 2026 (same tags, headings and image/alt counts)', 'Cross-checked against project 2: both its pages score 100/100'],
+    deliverables: ['CLI and library', 'Example reports for Gomakto (before, proposed after) and Asides', 'README with the audit findings, what I changed and what I do not claim'],
+    limitations: ['Reads server HTML only; it does not run JavaScript', 'No page-speed, backlink or ranking data', 'The proposed Gomakto fix has not been deployed, so there is no traffic result to report'],
+    images: [],
+    repo: `${GH}/rohith-mohan-software-engineering-portfolio/tree/main/uae-seo-projects/uae-seo-audit-toolkit`,
+    facts: [{ label: 'Gomakto score', value: '28 → 100 (proposed)' }, { label: 'Asides score', value: '69 / 100' }, { label: 'Checks', value: '15' }, { label: 'Tests', value: '6' }]
+  },
+
+  {
+    slug: 'dubai-bilingual-seo-landing',
+    title: 'Dubai Bilingual SEO Landing (English + Arabic)',
+    kind: 'Independent project',
+    tagline: 'Static generator that builds search-ready English and Arabic (RTL) landing pages for a UAE tourism business from one content file.',
+    origin: 'Independent project with a demo brand and placeholder data. It applies the fixes from my audit of the live travel site, which scored 28/100.',
+    problem: 'Most UAE small-business sites are English-only and miss the basics. Keeping two language versions consistent by hand is where SEO fixes drift apart, so I generated both from one source.',
+    approach: [
+      'One content/site.json holds the brand, tours, FAQ and both languages.',
+      'A renderer writes /en/ and /ar/ pages with reciprocal hreflang (en, ar, x-default), self-referencing canonicals and en_AE / ar_AE locale tags.',
+      'Added TravelAgency, TouristTrip (priced in AED) and FAQPage JSON-LD in each language.',
+      'Generated sitemap.xml with language alternates, robots.txt with the sitemap line, an Open Graph image and a prefilled WhatsApp booking link in each language.',
+      'Kept pages tiny: no JavaScript, no image requests, inline SVG with accessible labels.'
+    ],
+    features: ['English and Arabic (RTL) pages from one source', 'Reciprocal hreflang with x-default', 'JSON-LD: TravelAgency, TouristTrip, FAQPage', 'Sitemap with alternates and robots.txt', 'Open Graph + 1200x630 share image', 'WhatsApp call to action in the visitor language', 'About 7 KB English and 9 KB Arabic page weight'],
+    architecture: ['content/site.json (all copy)', 'src/render.mjs (template, JSON-LD, sitemap, robots)', 'src/build.mjs (writes dist/)', 'test/site.test.js'],
+    stack: ['Node.js 22', 'JavaScript (ES modules)', 'HTML5 / CSS3', 'schema.org JSON-LD', 'hreflang', 'RTL layout', 'node:test'],
+    snippets: [
+      {
+        title: 'Same alternates on both languages, plus structured data', lang: 'js', file: 'src/render.mjs (condensed)',
+        code: `const alternates = [['en', site.origin + '/en/'], ['ar', site.origin + '/ar/'], ['x-default', site.origin + '/en/']];
+// ...inside the page head:
+alternates.map(([l, h]) => '<link rel="alternate" hreflang="' + l + '" href="' + h + '">').join('\\n');
+
+{ '@type': 'TouristTrip', name: x[lang].name, description: x[lang].text,
+  provider: { '@id': site.origin + '/#agency' },
+  offers: { '@type': 'Offer', price: x.price, priceCurrency: 'AED', availability: 'https://schema.org/InStock' } }`
+      }
+    ],
+    testing: ['9 automated tests: title and description length, one h1, lang/dir, canonical, JSON-LD validity and types, reciprocal hreflang, sitemap/robots/OG image, accessible SVG names, genuine Arabic content', 'A test caught my own 73-character English title before it shipped; I shortened it and the test now guards it', 'Both pages score 100/100 on my UAE SEO Audit Toolkit'],
+    deliverables: ['Generator and tests', 'Generated English and Arabic pages, sitemap, robots.txt', 'README with measured results and limits'],
+    limitations: ['Demo brand and placeholder prices; no real traffic or ranking data', 'Arabic copy needs native-speaker review before real use', 'Share image is placeholder art'],
+    images: [],
+    repo: `${GH}/rohith-mohan-software-engineering-portfolio/tree/main/uae-seo-projects/dubai-bilingual-seo-landing`,
+    facts: [{ label: 'Audit score', value: '100 / 100' }, { label: 'Languages', value: 'English + Arabic (RTL)' }, { label: 'Page weight', value: '7 to 9 KB' }, { label: 'Tests', value: '9' }]
+  },
+
+  {
+    slug: 'uae-keyword-content-planner',
+    title: 'UAE Keyword & Content Planner',
+    kind: 'Independent project',
+    tagline: 'Python tool that clusters UAE search keywords by language, emirate and intent, maps them to pages and finds content gaps.',
+    origin: 'Independent project. The sample keywords are my own seed lists for the travel and interior-design sites I built; they are not search-volume data.',
+    problem: 'UAE searchers mix English and Arabic, add an emirate or area, and range from buyers to readers. A flat keyword list does not say which pages to build or which topics a site is missing.',
+    approach: [
+      'Detect language per keyword and the first-named emirate (English and Arabic names, plus areas such as JLT or Marina).',
+      'Classify intent from English and Arabic cue words and give each intent a weight.',
+      'Cluster by topic after removing place, intent and filler words; variants merge when one head is contained in another. Guides and buyer pages never share a cluster, and languages never mix.',
+      'Score clusters transparently (intent x demand x local boost, discounted by difficulty) and say plainly when no volume data was supplied.',
+      'Compare clusters with an existing-pages CSV to mark content gaps, and flag topics that need both a guide and a service page.',
+      'The first output showed weak clustering (a stemmer turned "majlis" into "majli", "designer" and "design" did not merge, one cluster mixed buyers and readers), so I fixed the rules and added tests for each case.'
+    ],
+    features: ['Arabic and English keyword handling', 'Emirate and intent detection', 'Topic clustering and page-type suggestion', 'Priority score with optional volume and difficulty', 'Content-gap report against existing pages', 'Cannibalisation warnings', 'CSV (Excel-safe Arabic) and Markdown output'],
+    architecture: ['lexicon.py: UAE word lists', 'analyze.py: detection, clustering, scoring, gaps', 'report.py: CSV and Markdown', 'cli.py: command line'],
+    stack: ['Python 3.10+', 'Standard library only', 'unittest', 'CSV', 'Arabic text handling'],
+    snippets: [
+      {
+        title: 'Clusters merge variants but never mix guides, buyers or languages', lang: 'python', file: 'planner/analyze.py (condensed)',
+        code: `def cluster(keywords):
+    groups = {}
+    for k in sorted(keywords, key=lambda k: len(k.head.split())):
+        words, guide = set(k.head.split()), k.intent == "informational"
+        key = next(((h, l, g) for (h, l, g) in groups
+                    if l == k.language and g == guide and h and set(h.split()) <= words), None)
+        key = key or (k.head or k.text.lower(), k.language, guide)
+        groups.setdefault(key, Cluster(key[0], k.language)).keywords.append(k)
+    return sorted(groups.values(), key=lambda c: (-c.priority(), c.head))`
+      }
+    ],
+    testing: ['15 unittest cases: language, emirate (first named wins), intent, head terms, clustering, volume and difficulty scoring, gap matching and the full CLI', 'Run with python -W error::ResourceWarning so unclosed files fail the tests'],
+    deliverables: ['CLI and library', 'Sample keyword lists and example plans for the travel and interior-design sites', 'README with results and limits'],
+    limitations: ['Rule-based word lists, not machine learning; Arabic by word list, not morphology', 'Broad topics such as "interior design" collect many sub-services and need manual splitting', 'No search-volume data in the samples, so priorities are directional'],
+    images: [],
+    repo: `${GH}/rohith-mohan-software-engineering-portfolio/tree/main/uae-seo-projects/uae-keyword-content-planner`,
+    facts: [{ label: 'Travel sample', value: '30 keywords → 20 clusters' }, { label: 'Content gaps', value: '20 of 20 on Gomakto' }, { label: 'Languages', value: 'English + Arabic' }, { label: 'Tests', value: '15' }]
   }
 ];
 

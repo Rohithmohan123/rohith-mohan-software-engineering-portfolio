@@ -1,0 +1,132 @@
+{
+  "url": "https://www.gomakto.com/",
+  "date": "2026-12-10",
+  "score": 100,
+  "grade": "A",
+  "checks": [
+    {
+      "id": "title",
+      "area": "On-page",
+      "weight": 12,
+      "status": "pass",
+      "message": "Title length 50 is good.",
+      "fix": ""
+    },
+    {
+      "id": "description",
+      "area": "On-page",
+      "weight": 10,
+      "status": "pass",
+      "message": "Meta description length 130 is good.",
+      "fix": ""
+    },
+    {
+      "id": "h1",
+      "area": "On-page",
+      "weight": 10,
+      "status": "pass",
+      "message": "Exactly one <h1>.",
+      "fix": ""
+    },
+    {
+      "id": "canonical",
+      "area": "Indexing",
+      "weight": 6,
+      "status": "pass",
+      "message": "Canonical URL set.",
+      "fix": "Add <link rel=\"canonical\" href=\"https://…\">."
+    },
+    {
+      "id": "viewport",
+      "area": "Mobile",
+      "weight": 4,
+      "status": "pass",
+      "message": "Viewport meta present.",
+      "fix": "Add <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">.",
+      "uaeNote": "Most UAE searches happen on mobile."
+    },
+    {
+      "id": "lang",
+      "area": "International",
+      "weight": 3,
+      "status": "pass",
+      "message": "Document language \"en\".",
+      "fix": "Set <html lang=\"en\"> (or \"ar\" with dir=\"rtl\")."
+    },
+    {
+      "id": "hreflang",
+      "area": "International",
+      "weight": 8,
+      "status": "pass",
+      "message": "English and Arabic alternates declared.",
+      "fix": ""
+    },
+    {
+      "id": "open-graph",
+      "area": "Social",
+      "weight": 6,
+      "status": "pass",
+      "message": "Open Graph title, description and image set.",
+      "fix": "Add og:title, og:description and a 1200×630 og:image.",
+      "uaeNote": "WhatsApp is the main sharing channel in the UAE; link previews drive clicks."
+    },
+    {
+      "id": "structured-data",
+      "area": "Structured data",
+      "weight": 10,
+      "status": "pass",
+      "message": "JSON-LD found (TravelAgency).",
+      "fix": "Add JSON-LD (LocalBusiness / TravelAgency / TouristTrip) with name, url, logo, address (addressCountry \"AE\"), telephone and sameAs.",
+      "uaeNote": "Include emirate in addressRegion and areaServed; it feeds local results."
+    },
+    {
+      "id": "image-alt",
+      "area": "Accessibility / Images",
+      "weight": 8,
+      "status": "pass",
+      "message": "50/50 images have alt text (100%).",
+      "fix": "Describe each meaningful image in the alt attribute; use alt=\"\" only for decoration.",
+      "uaeNote": "Image search and Google Lens bring local traffic for design, travel and food."
+    },
+    {
+      "id": "robots-txt",
+      "area": "Crawling",
+      "weight": 6,
+      "status": "pass",
+      "message": "robots.txt found.",
+      "fix": "Serve /robots.txt with Sitemap: line and block admin / auth routes."
+    },
+    {
+      "id": "sitemap",
+      "area": "Crawling",
+      "weight": 6,
+      "status": "pass",
+      "message": "sitemap.xml found.",
+      "fix": "Generate /sitemap.xml and submit it in Google Search Console."
+    },
+    {
+      "id": "indexable",
+      "area": "Indexing",
+      "weight": 5,
+      "status": "pass",
+      "message": "Page is indexable.",
+      "fix": "Remove noindex on pages that should rank."
+    },
+    {
+      "id": "link-text",
+      "area": "On-page",
+      "weight": 3,
+      "status": "pass",
+      "message": "No generic link text found.",
+      "fix": "Use descriptive anchor text such as \"Dubai desert safari packages\"."
+    },
+    {
+      "id": "content",
+      "area": "On-page",
+      "weight": 3,
+      "status": "pass",
+      "message": "4936 characters of visible text.",
+      "fix": "Add at least 300 characters of useful copy that answers the visitor's question."
+    }
+  ]
+}

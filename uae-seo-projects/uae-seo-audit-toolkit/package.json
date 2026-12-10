@@ -1,0 +1,10 @@
+{
+  "name": "uae-seo-audit-toolkit",
+  "version": "1.0.0",
+  "description": "Zero-dependency SEO audit CLI for UAE business websites: on-page checks, bilingual (English/Arabic) readiness, structured data, crawl files and a scored HTML report.",
+  "type": "module",
+  "bin": { "uae-seo-audit": "bin/cli.js" },
+  "scripts": { "test": "node --test test/audit.test.js", "demo": "node bin/cli.js --file fixtures/gomakto-before.html --robots missing --sitemap missing --out examples/gomakto-before" },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

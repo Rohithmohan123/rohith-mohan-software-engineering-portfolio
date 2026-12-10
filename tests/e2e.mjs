@@ -35,7 +35,7 @@ async function context(opts) {
   return ctx;
 }
 
-const pages = ['/', '/projects/', '/experience/', '/contact/', '/projects/employee-management-api/', '/projects/sql-server-hr-database/', '/projects/asides-interior-design-web-app/', '/projects/gomato-travel-booking-website/', '/projects/snapcart-food-grocery-website/'];
+const pages = ['/', '/projects/', '/experience/', '/contact/', '/projects/employee-management-api/', '/projects/sql-server-hr-database/', '/projects/asides-interior-design-web-app/', '/projects/gomato-travel-booking-website/', '/projects/snapcart-food-grocery-website/', '/projects/uae-seo-audit-toolkit/', '/projects/dubai-bilingual-seo-landing/', '/projects/uae-keyword-content-planner/'];
 const errors = [];
 
 try {
